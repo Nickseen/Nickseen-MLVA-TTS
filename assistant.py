@@ -1,5 +1,7 @@
 """Run: python3 assistant.py --text "Hello" --lang en --output output.wav"""
 
+# Note for Linux users: pyttsx3 requires eSpeak-ng (`sudo apt install -y espeak-ng`).
+
 import argparse
 from pathlib import Path
 import sys
