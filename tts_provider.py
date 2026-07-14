@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+import os
 from pathlib import Path
 class TTSGenerationError(Exception):
     """Raised when a provider cannot create the requested audio file."""
@@ -25,6 +26,10 @@ class BaseTTSProvider(ABC):
             raise ValueError("Output file must have the .wav extension.")
 
         destination.parent.mkdir(parents=True, exist_ok=True)
+        if not os.access(destination.parent, os.W_OK):
+            raise TTSGenerationError(
+                f"Cannot write to output directory: {destination.parent}"
+            )
 
         try:
             self._synthesize(text.strip(), lang.strip().lower(), destination)
